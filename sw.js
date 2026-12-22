@@ -1,6 +1,6 @@
 // Önce internetten güncel dosyayı al, bağlantı yoksa kayıtlı olanı kullan
 const CACHE = "ahg-v1";
-const FILES = ["./", "index.html", "style.css", "script.js", "quiz.js", "checks.js", "extra.js", "icon.png"];
+const FILES = ["./", "index.html", "style.css", "script.js", "checks.js", "extra.js", "sos.js", "icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));

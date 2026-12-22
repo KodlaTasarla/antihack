@@ -8,6 +8,11 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<style>
+.action { display:block; text-align:center; text-decoration:none; border-radius:12px; margin-bottom:12px; }
+.danger { background:#FF5C5C; color:#1A0505; }
+nav button[data-page="sos"] { color:#FF5C5C; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -59,15 +64,57 @@
       <button id="copyButton" class="secondary" hidden>Parolayı kopyala</button>
     </section>
 
-    <section id="quiz" class="page">
-      <h2>Dolandırıcılığı tanı</h2>
-      <p id="quizCount" class="hint"></p>
-      <p id="question" class="box"></p>
-      <button id="scamButton" class="secondary">Dolandırıcılık</button>
-      <p></p>
-      <button id="safeButton" class="secondary">Güvenli görünüyor</button>
-      <p id="feedback" role="status"></p>
-      <button id="nextButton" class="primary" hidden></button>
+    <section id="guide" class="page">
+      <h2>Ne yapmalıyım?</h2>
+      <p class="hint">Başına geleni seç, adımları sırayla uygula.</p>
+      <details class="box" style="margin-bottom:10px">
+        <summary class="ok"><strong>Hesabım çalındı</strong></summary>
+        <ol>
+          <li>Resmî uygulamadan “Şifremi unuttum” ile parolanı yenile.</li>
+          <li>Güvenlik ayarlarından tüm oturumları kapat.</li>
+          <li>Kurtarma e-postan ve telefonun değişmiş mi kontrol et.</li>
+          <li>İki adımlı doğrulamayı aç.</li>
+          <li>Tanıdıklarına senin adına gelen mesajlara inanmamalarını söyle.</li>
+        </ol>
+      </details>
+      <details class="box" style="margin-bottom:10px">
+        <summary class="ok"><strong>Şüpheli bağlantıya tıkladım</strong></summary>
+        <ol>
+          <li>Sayfayı kapat, hiçbir bilgi yazma.</li>
+          <li>Parola yazdıysan o parolayı hemen her yerde değiştir.</li>
+          <li>Bir profil yüklendiyse Ayarlar > Genel > VPN ve Aygıt Yönetimi’nden kaldır.</li>
+          <li>Telefonunu güncelle.</li>
+        </ol>
+      </details>
+      <details class="box" style="margin-bottom:10px">
+        <summary class="ok"><strong>Kart bilgimi verdim</strong></summary>
+        <ol>
+          <li>Hemen bankanı ara ve kartı kapattır.</li>
+          <li>Tanımadığın harcamalar için itiraz başlat.</li>
+          <li>Mesajların ekran görüntülerini sakla.</li>
+          <li>Polise veya savcılığa başvur.</li>
+        </ol>
+      </details>
+      <details class="box" style="margin-bottom:10px">
+        <summary class="ok"><strong>Telefonum kayboldu veya çalındı</strong></summary>
+        <ol>
+          <li>Başka bir cihazdan icloud.com/find adresine girip Kayıp Modu’nu aç.</li>
+          <li>Operatörünü arayıp SIM kartını kapattır.</li>
+          <li>Önemli parolalarını değiştir.</li>
+          <li>Polise başvur. Tehlikedeysen 112’yi ara.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="sos" class="page">
+      <h2>Acil durum</h2>
+      <a class="primary action danger" href="tel:112">112’yi ara</a>
+      <a id="smsLink" class="secondary action" href="sms:">Konumlu acil mesaj gönder</a>
+      <button id="sirenButton" class="secondary">Sireni başlat</button>
+      <p id="locationStatus" class="box" role="status">Konum hazırlanıyor...</p>
+      <h2>Güvendiğin kişi</h2>
+      <input id="sosPhone" type="tel" aria-label="Telefon numarası" placeholder="05xx xxx xx xx">
+      <p class="hint">Mesaj kendiliğinden gitmez, Mesajlar açılınca gönder tuşuna basmalısın. Telefon sessizdeyken siren duyulmayabilir.</p>
     </section>
 
     <section id="reports" class="page">
@@ -82,13 +129,14 @@
   <nav>
     <button data-page="home" class="active">Ana sayfa</button>
     <button data-page="tools">Araçlar</button>
-    <button data-page="quiz">Test</button>
+    <button data-page="guide">Rehber</button>
+    <button data-page="sos">SOS</button>
     <button data-page="reports">Raporlar</button>
   </nav>
 </div>
 <script src="script.js"></script>
-<script src="quiz.js"></script>
 <script src="checks.js"></script>
 <script src="extra.js"></script>
+<script src="sos.js"></script>
 </body>
 </html>
