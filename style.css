@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --bg:#080D14; --card:#111B27; --line:#253648; --text:#F4F7FA; --muted:#93A2B3; --ok:#36E6A5; --warn:#FFC857; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.app { max-width:480px; margin:auto; padding:calc(24px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom)); }
+.logo { font-size:24px; font-weight:800; }
+.logo span { color:var(--ok); }
+header p, .hint, .note { color:var(--muted); margin:4px 0 16px; font-size:13px; }
+h2 { font-size:17px; margin:28px 0 8px; }
+.page { display:none; }
+.page.active { display:block; }
+.score { text-align:center; margin:24px 0; }
+.ring { --angle:0deg; --color:var(--ok); width:180px; height:180px; margin:auto; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle,var(--bg) 64%,transparent 65%), conic-gradient(var(--color) var(--angle),var(--line) 0); }
+.ring strong { font-size:52px; font-variant-numeric:tabular-nums; }
+.ring small { color:var(--muted); }
+button, input { font:inherit; border-radius:12px; }
+button { cursor:pointer; border:0; }
+button:disabled { opacity:.6; }
+:focus-visible { outline:2px solid var(--ok); outline-offset:2px; }
+.primary, .secondary { width:100%; padding:15px; font-weight:700; }
+.primary { background:var(--ok); color:#06170F; }
+.secondary { background:var(--card); color:var(--text); border:1px solid var(--line); }
+input:not([type=checkbox]) { width:100%; padding:14px; margin-bottom:10px; background:var(--card); color:var(--text); border:1px solid var(--line); }
+.list { list-style:none; padding:0; margin:12px 0; }
+.list > * { display:flex; gap:12px; align-items:center; background:var(--card); border-bottom:1px solid var(--line); padding:14px; }
+.list input { width:20px; height:20px; accent-color:var(--ok); flex-shrink:0; }
+.box { background:var(--card); padding:14px; border-radius:12px; color:var(--muted); overflow-wrap:anywhere; }
+.ok { color:var(--ok); }
+.warn { color:var(--warn); }
+meter { width:100%; height:14px; }
+nav { position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:center; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+nav button { flex:1; max-width:160px; padding:18px 4px; background:none; color:var(--muted); }
+nav button.active { color:var(--ok); font-weight:700; }
